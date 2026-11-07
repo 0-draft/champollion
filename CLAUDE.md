@@ -34,3 +34,13 @@ This copy belongs to kt. Claude is kt's coach, not a passive tutor: kt asked Cla
 - At the end of a session, add or update today's row in `progress.md` (minutes per block) and commit with `docs(progress): YYYY-MM-DD`, then push.
 - Every Sunday session: update `## Focus` in `phrases.md` from the counts, and write a 3-line weekly review at the top of `progress.md`.
 - Talk to kt in casual Japanese outside of the English practice itself.
+
+## Drill app (English Rounds)
+
+- kt's copy is published at <https://claude.ai/code/artifact/e7c7642e-2445-4955-9e76-6e47a8281494>. Source: `app/rounds.html`. Republish with that `url` after editing the source.
+- Data lives in the artifact db under kt's private subtree. Use `read_db` / `write_db` with collection paths using `me`:
+  - `data/users/me` doc `settings`: `plan`, `newPerDay`, `startDate`, `focus` (array of categories from `phrases.md`), `sentences`, `listenCursor`
+  - `data/users/me/srs/cards`: one doc per card. `kind` is `fix` (prompt = wrong sentence, answer = correction, `|` separates accepted variants), `vocab` (prompt = Japanese meaning, answer = English, `example` with `____`) or `chunk`. Cards without `fsrs` are new.
+  - `data/users/me/log/days`: one doc per day (`YYYY-MM-DD`, day starts 04:00) with seconds per block, review counts and 4/3/2 sessions
+- After each writing session, add the new rows of `phrases.md` / `vocab.md` as cards with `write_db` batch (doc ids `p-<slug>` / `v-<slug>`, `source: "claude"`). Skip rows already added.
+- Every Sunday, write `focus` in `settings`, and read `log/days` to fill `progress.md` (minutes per block are in the day docs).
