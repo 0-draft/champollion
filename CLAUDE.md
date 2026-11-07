@@ -37,7 +37,7 @@ This copy belongs to kt. Claude is kt's coach, not a passive tutor: kt asked Cla
 
 ## Drill app (English Rounds)
 
-- kt's copy is published at <https://claude.ai/code/artifact/e7c7642e-2445-4955-9e76-6e47a8281494>. Source: `app/rounds.html`. Republish with that `url` after editing the source.
+- kt's copy is published at <https://claude.ai/code/artifact/e7c7642e-2445-4955-9e76-6e47a8281494>. Source: `app/rounds.html`. To republish, run `python3 app/build.py app/rounds.html <scratchpad>/rounds.html` and publish the ASCII-only output with that `url`. Never publish the raw source: the viewer can decode it with the wrong charset and show mojibake (seen on 2026-11-08).
 - Data lives in the artifact db under kt's private subtree. Use `read_db` / `write_db` with collection paths using `me`:
   - `data/users/me` doc `settings`: `plan`, `newPerDay`, `startDate`, `focus` (array of categories from `phrases.md`), `sentences`, `listenCursor`
   - `data/users/me/srs/cards`: one doc per card. `kind` is `fix` (prompt = wrong sentence, answer = correction, `|` separates accepted variants), `vocab` (prompt = Japanese meaning, answer = English, `example` with `____`) or `chunk`. Cards without `fsrs` are new.
