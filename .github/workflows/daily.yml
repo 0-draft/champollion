@@ -27,11 +27,25 @@ jobs:
           if [ "$dow" = "7" ]; then
             sunday=$'\n- [ ] 日曜: Claude Code でこの repo を開いて「週次レビュー」と言う (重点カテゴリの更新と progress.md の集計)'
           fi
-          body="今日の練習。アプリ: https://claude.ai/code/artifact/e7c7642e-2445-4955-9e76-6e47a8281494
+          # rotate the opening line so the reminder does not go stale (Yancey & Settles 2020: novel messages work better)
+          openers=(
+            "今日の練習。まずは 5 分だけでいい"
+            "復習カードが待ってる。5 分やれば連続は守れる"
+            "昨日の自分より 1 文多く聞き取る日"
+            "AI と 1 回会話するだけでも今日の分になる"
+            "コーヒーを淹れたら、そのまま 1 セット"
+            "話した語数を 1 語でも増やす日"
+            "今日もディクテーション 8 文から"
+            "15 分やればゴール。5 分でも連続は続く"
+            "Today's English. Five minutes keeps the streak alive"
+            "4/3/2 を 1 セット。同じお題でもいい"
+          )
+          idx=$(( 10#$(TZ=Asia/Tokyo date +%j) % ${#openers[@]} ))
+          body="${openers[$idx]}。アプリ: https://claude.ai/code/artifact/e7c7642e-2445-4955-9e76-6e47a8281494
 
           - [ ] 復習 10 分
           - [ ] 聞く 20 分 (ディクテーションのあと、英語の技術トークを字幕つきで)
-          - [ ] 話す 15 分 (4/3/2)${sunday}
+          - [ ] 話す 15 分 (AI と会話 or 4/3/2)${sunday}
 
-          最低ラインは 15 分。時間がない日は復習 5 分 + 聞く 10 分だけやる。"
+          連続は 5 分 (か復習を全部) で延びる。ゴールは 15 分。"
           gh issue create -R "$REPO" --label daily --title "English $today" --body "$(printf '%s\n' "$body" | sed 's/^          //')" >/dev/null
