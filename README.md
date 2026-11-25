@@ -1,6 +1,6 @@
-# english
+# champollion
 
-A template repo for learning English with [Claude Code](https://docs.claude.com/en/docs/claude-code/overview). Write to Claude in English, get corrections, and keep every mistake and new word in plain Markdown so you can review them later.
+A template repo for learning English with [Claude Code](https://code.claude.com/docs/en/overview). Write to Claude in English, get corrections, and keep every mistake and new word in plain Markdown so you can review them later.
 
 ## How it works
 
